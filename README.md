@@ -182,15 +182,15 @@ Multi-boot, upgrades and restoring Android are covered in [Install, upgrade and 
 If you work with an AI coding assistant, paste the prompt below (full procedure in the [AI assistant install procedure](docs/AGENT-INSTALL.en.md)):
 
 ```text
-请先完整阅读 https://raw.githubusercontent.com/yzddmr6/onepluspad-2pro-macos/main/docs/AGENT-INSTALL.md，逐项向我确认机型容量（256/512 GB、8/12/16 GB）、安装还是无损升级、目标系统布局与自定义分区大小，确认后再帮我在当前主机构建并刷入一加平板 2 Pro 原生 macOS。
+First read https://raw.githubusercontent.com/yzddmr6/onepluspad-2pro-macos/main/docs/AGENT-INSTALL.en.md in full. Then confirm with me, item by item: the model's capacity (256/512 GB, 8/12/16 GB), whether this is an installation or a lossless upgrade, the target system layout, and any custom partition sizes. Only after I confirm, help me build native macOS for the OnePlus Pad 2 Pro on this computer and flash it to the tablet.
 ```
 
 ## Articles
 
 In Chinese, on the WeChat official account 熵减矩阵:
 
-- 2026-12　[开源 20 天连更 35 版：安卓平板移植原生 macOS 最新进展！](https://mp.weixin.qq.com/s/rrhk9ibBdNiO0-_27TwEnw)　Progress and version history
-- 2026-12　[安卓平板移植 macOS：你的下一台 Mac，何必是 Mac？](https://mp.weixin.qq.com/s/4pZE2k48yLtNTpnrZCMwJA)　How the project started and how the port works
+- 2026-12　[35 releases in 20 days since going open source: the latest on porting native macOS to an Android tablet!](https://mp.weixin.qq.com/s/rrhk9ibBdNiO0-_27TwEnw) (开源 20 天连更 35 版：安卓平板移植原生 macOS 最新进展！)　Progress and version history
+- 2026-12　[Porting macOS to an Android tablet: why must your next Mac be a Mac?](https://mp.weixin.qq.com/s/4pZE2k48yLtNTpnrZCMwJA) (安卓平板移植 macOS：你的下一台 Mac，何必是 Mac？)　How the project started and how the port works
 
 Demos and development updates are on Xiaohongshu (RED) as [yzddmr6](https://xhslink.cn/o/7ioJZ8wAado).
 
