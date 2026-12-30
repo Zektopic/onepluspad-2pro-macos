@@ -1,267 +1,269 @@
 <!-- SPDX-License-Identifier: BSD-2-Clause-Patent -->
 <div align="center">
 
-# 一加平板 2 Pro 运行原生 macOS
+# Native macOS on the OnePlus Pad 2 Pro
 
-**你的下一台 Mac，何必是 Mac**
+**Your next Mac doesn't have to be a Mac**
 
-一加平板 2 Pro 直接运行 macOS，支持触控、压感手写笔和磁吸键盘，骁龙 8 至尊版的 CPU 性能介于 Apple M2 与 M3 之间，待机一晚耗电约 2%。
+The OnePlus Pad 2 Pro runs macOS directly, with touch, a pressure-sensitive stylus and the magnetic keyboard; the CPU performance of its Snapdragon 8 Elite sits between Apple M2 and M3, and a night of sleep uses about 2% of the battery.
 
-不是虚拟机、远程桌面或模拟器：macOS 的内核直接运行在平板的硬件上。
+Not a virtual machine, a remote desktop or an emulator: the macOS kernel runs directly on the tablet's hardware.
 
 [![release](https://img.shields.io/github/v/release/yzddmr6/onepluspad-2pro-macos?include_prereleases&label=release&color=orange)](https://github.com/yzddmr6/onepluspad-2pro-macos/releases) ![macOS](https://img.shields.io/badge/macOS-27.3.1-lightgrey) [![license](https://img.shields.io/badge/license-BSD--2--Clause--Patent-blue)](LICENSES/)
 
-[亮点](#亮点) · [界面](#界面) · [技术规格](#技术规格) · [支持状态](#支持状态) · [安装](#安装) · [文章](#文章) · [常见问题](#常见问题) · [工作原理](#工作原理) · [赞助](#赞助) · [更新记录](CHANGELOG.md) · [English](README.en.md)
+[Highlights](#highlights) · [Screenshots](#screenshots) · [Tech specs](#tech-specs) · [Status](#status) · [Install](#install) · [Articles](#articles) · [FAQ](#faq) · [How it works](#how-it-works) · [Sponsor](#sponsor) · [Changelog](CHANGELOG.en.md) · [中文](README.zh-CN.md)
 
-<a href="docs/images/front-page/desktop.jpg"><img src="docs/images/front-page/tablet.jpg" alt="一加平板 2 Pro 运行 macOS，屏幕上是“关于本机”" width="100%"></a>
+<a href="docs/images/front-page/desktop.en.jpg"><img src="docs/images/front-page/tablet.en.jpg" alt="macOS on the OnePlus Pad 2 Pro, showing About This Mac" width="100%"></a>
 
-<sub>屏幕画面为真机截图，机身为示意图 · <a href="docs/images/front-page/desktop.jpg">查看原图</a>（3392 × 2400）</sub>
+<sub>The screen is a capture from the device, the body is an illustration · <a href="docs/images/front-page/desktop.en.jpg">full size</a> (3392 × 2400)</sub>
 
 </div>
 
-> 安装会清除平板上的全部数据，请提前备份，并阅读文末的[免责声明](#免责声明)。
+> Installing erases all data on the tablet; back it up first and read the [disclaimer](#disclaimer) at the end.
 
-支持以下型号：
+Supported models:
 
-- **一加平板 2 Pro**（OPD2413）
-- **OPPO Pad 4 Pro**（OPD2409）
-- **OnePlus Pad 3**（OPD2415）
+- **OnePlus Pad 2 Pro** (OPD2413)
+- **OPPO Pad 4 Pro** (OPD2409)
+- **OnePlus Pad 3** (OPD2415)
 
-8 GB、12 GB 与 16 GB 内存，256 GB 与 512 GB 存储均可安装。三个型号使用同一个 `installer.img`，安装器自动识别，详见[安装文档](docs/INSTALL.md#平板)。
+Versions with 8 GB, 12 GB or 16 GB of RAM and 256 GB or 512 GB of storage can be installed. All three models use the same `installer.img`, and the installer recognises the model by itself; see the [installation guide](docs/INSTALL.en.md#tablet).
 
-## 亮点
+## Highlights
 
-- **原生运行**：XNU 内核直接驱动硬件，不经过虚拟化层；八核 CPU 全部启用，性能与同机 Linux 相当。
-- **旗舰性能**：骁龙 8 至尊版，CPU 性能介于 Apple M2 与 M3 之间；GPU 由自研的 [TurnipMetal](https://github.com/yzddmr6/TurnipMetal) 驱动，支持 Metal 4、硬件光线追踪与网格着色器。
-- **低功耗**：支持深度睡眠，待机一晚耗电约 2%；亮屏空闲时整机约 2 W。画面静止时屏幕自动降到 30 Hz，CPU 与 GPU 按负载调频，空闲的硬件自动断电，兼顾日常使用与续航。
-- **触控 macOS**：13.2 英寸 3.4K 触控屏，120 Hz 刷新率。触控 Mac 目前仅见于 Apple 的高端 MacBook Pro。
-- **外接显示器**：USB-C 直连或经扩展坞输出，最高 5K 60 Hz、4K 120 Hz、1440p 144 Hz；接上电源、合上键盘盖，即可当桌面主机使用。
-- **高性价比**：以一台平板的价格，获得支持触控与手写笔的 macOS 设备。
-- **移动生产力**：主动笔支持压感与倾斜；磁吸键盘盖集成触控板，作为原生触控板使用，支持三指、四指手势，可用于开发、写作与日常办公。
-- **完整的 macOS**：可登录 Apple 账户，App Store、iCloud 云盘、日历、查找与系统推送均可使用；支持运行 arm64 应用，包括 ad-hoc 签名的应用。
-- **三系统共存**：Android、Ubuntu 与 macOS 可安装在同一台设备上，通过开机统一菜单或系统内的 `boot-switch` 切换。
-- **完全开源**：内核补丁、驱动与工具链全部开源，外部依赖均锁定版本与校验值，可在本地从源码完整构建。
+- **Native execution**: the XNU kernel drives the hardware directly, with no virtualization layer; all eight CPU cores are enabled, with performance on par with Linux on the same device.
+- **Flagship performance**: Snapdragon 8 Elite, with CPU performance between Apple M2 and M3; the GPU runs on this project's own driver, [TurnipMetal](https://github.com/yzddmr6/TurnipMetal), with Metal 4, hardware ray tracing and mesh shaders.
+- **Low power**: deep sleep uses about 2% of the battery overnight, and the whole tablet draws about 2 W when idle with the display on. The display drops to 30 Hz on a still picture, the CPU and GPU scale with the load, and idle hardware is powered off.
+- **Touch-enabled macOS**: a 13.2-inch 3.4K touchscreen at 120 Hz. Touchscreen Macs are currently found only in Apple's high-end MacBook Pro.
+- **External displays**: over USB-C directly or through a dock, up to 5K at 60 Hz, 4K at 120 Hz and 1440p at 144 Hz; connected to power with the keyboard cover closed, the tablet serves as a desktop computer.
+- **Exceptional value**: a macOS device with touch and stylus support for the price of a tablet.
+- **Mobile productivity**: the active stylus supports pressure and tilt; the magnetic keyboard cover has an integrated trackpad that works as a native trackpad, with three- and four-finger gestures, suited to development, writing and everyday office work.
+- **Complete macOS**: sign in to an Apple Account and use the App Store, iCloud Drive, Calendar, Find My and push notifications; runs arm64 apps, including ad-hoc signed ones.
+- **Three operating systems**: Android, Ubuntu and macOS can be installed on the same device and switched from the unified boot menu or via `boot-switch`.
+- **Fully open source**: kernel patches, drivers and toolchain are all open source; every external dependency is pinned by version and checksum, and the whole system builds locally from source.
 
-## 界面
+## Screenshots
 
-平板上的真机截图，点击可看大图。
+All captured on the tablet; click one to enlarge it.
 
-| Apple 账户 | Safari |
+| Apple Account | Safari |
 | :---: | :---: |
-| <a href="docs/images/front-page/account.jpg"><img src="docs/images/front-page/account.jpg" alt="系统设置里的 Apple 账户" width="400"></a><br>登录 Apple 账户，使用 iCloud 与查找 | <a href="docs/images/front-page/safari.jpg"><img src="docs/images/front-page/safari.jpg" alt="Safari 浏览 Apple 官网" width="400"></a><br>GPU 加速的网页，120 Hz 滚动 |
-| **App Store** | **性能测试** |
-| <a href="docs/images/front-page/app-store.jpg"><img src="docs/images/front-page/app-store.jpg" alt="App Store" width="400"></a><br>直接下载和更新 Mac 应用 | <a href="docs/images/front-page/benchmark.jpg"><img src="docs/images/front-page/benchmark.jpg" alt="GPU 性能测试" width="400"></a><br>Safari 运行 MotionMark，由 Adreno 830 加速 |
+| <a href="docs/images/front-page/account.en.jpg"><img src="docs/images/front-page/account.en.jpg" alt="Apple Account in System Settings" width="400"></a><br>Signed in to an Apple Account, with iCloud and Find My | <a href="docs/images/front-page/safari.en.jpg"><img src="docs/images/front-page/safari.en.jpg" alt="Apple's website in Safari" width="400"></a><br>GPU-accelerated pages, scrolling at 120 Hz |
+| **App Store** | **Benchmark** |
+| <a href="docs/images/front-page/app-store.en.jpg"><img src="docs/images/front-page/app-store.en.jpg" alt="App Store" width="400"></a><br>Mac apps downloaded and updated directly | <a href="docs/images/front-page/benchmark.en.jpg"><img src="docs/images/front-page/benchmark.en.jpg" alt="GPU benchmark" width="400"></a><br>MotionMark in Safari, accelerated by the Adreno 830 |
 
-## 状态栏
+## Menu bar
 
-[ErhaiStatus](https://github.com/yzddmr6/ErhaiStatus) 为这台平板设计：整机功耗、温度、内存、网络与充电一目了然，展开可看全部硬件参数；自动旋转、保持唤醒等开关和切换系统都在同一个面板里。
+[ErhaiStatus](https://github.com/yzddmr6/ErhaiStatus) is made for this tablet: power, temperature, memory, network and charging at a glance, every hardware reading one tap away, with auto-rotation, keep-awake and switching systems in the same panel.
 
 <div align="center">
-<a href="docs/images/front-page/menu-bar.jpg"><img src="docs/images/front-page/menu-bar.jpg" alt="桌面右上角的状态栏面板" width="640"></a>
+<a href="docs/images/front-page/menu-bar.en.jpg"><img src="docs/images/front-page/menu-bar.en.jpg" alt="The status panel at the top right of the desktop" width="640"></a>
 </div>
 
-## 技术规格
+## Tech specs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;项&#8288;目&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 规格与能力 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Item&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Specification |
 | --- | --- |
-| **系统** | macOS 27.3.1，XNU 内核直接运行在硬件上；图形、显示、影音、输入、无线与电源的驱动均由本项目提供 |
-| **处理器** | 骁龙 8 至尊版，八核全部启用，最高 4.32 GHz，性能与同机 Linux 相当 |
-| **图形与计算** | Adreno 830，最高 1100 MHz；Metal 4、硬件光线追踪与网格着色器；OpenGL、OpenCL、WebGPU 与 PyTorch、MLX、llama.cpp 同样由 GPU 加速 |
-| **内存与存储** | 8、12 或 16 GB 内存，16 GB 机型可用 15.26 GB；内置存储顺序读约 4.35 GB/s |
-| **内置屏幕** | 13.2 英寸，3392 × 2400，P3 广色域；90、120、144 Hz；自动亮度、原彩与自动旋转 |
-| **外接显示器** | 最高 5K 60 Hz、4K 120 Hz、1440p 144 Hz，支持显示流压缩（DSC） |
-| **视频** | 硬件解码 H.264、HEVC、VP9、AV1，硬件编码 H.264、HEVC；最高 8K（VP9 为 4K） |
-| **声音与相机** | 六扬声器、双麦克风，前后相机各一颗 |
-| **输入** | 触控屏、16,384 级压感手写笔、键盘盖与触控板 |
-| **连接** | 5 GHz Wi‑Fi（最宽 160 MHz）、蓝牙、AirDrop、USB 3 与扩展坞 |
-| **电源** | 深度睡眠，待机一晚耗电约 2%；亮屏空闲时整机约 2 W；SUPERVOOC 最高 80 W |
+| **System** | macOS 27.3.1, with the XNU kernel running directly on the hardware; the drivers for graphics, display, audio and video, input, wireless and power are this project's own |
+| **Processor** | Snapdragon 8 Elite, all eight cores enabled, up to 4.32 GHz, with performance on par with Linux on the same device |
+| **Graphics and compute** | Adreno 830, up to 1100 MHz; Metal 4, hardware ray tracing and mesh shaders; OpenGL, OpenCL, WebGPU, PyTorch, MLX and llama.cpp are accelerated by the GPU too |
+| **Memory and storage** | 8, 12 or 16 GB of memory, 15.26 GB of it available on the 16 GB model; about 4.35 GB/s sequential reads from the internal storage |
+| **Built-in display** | 13.2 inches, 3392 × 2400, P3 wide colour; 90, 120 and 144 Hz; auto-brightness, True Tone and auto-rotation |
+| **External displays** | Up to 5K at 60 Hz, 4K at 120 Hz and 1440p at 144 Hz, with Display Stream Compression (DSC) |
+| **Video** | Hardware decoding for H.264, HEVC, VP9 and AV1, hardware encoding for H.264 and HEVC; up to 8K (VP9 up to 4K) |
+| **Sound and cameras** | Six speakers, two microphones, front and rear cameras |
+| **Input** | Touchscreen, stylus with 16,384 pressure levels, keyboard cover and trackpad |
+| **Connections** | 5 GHz Wi‑Fi (up to 160 MHz wide), Bluetooth, AirDrop, USB 3 and docks |
+| **Power** | Deep sleep, with about 2% of the battery used overnight; about 2 W for the whole tablet when idle with the display on; SUPERVOOC up to 80 W |
 
-各项的格式、覆盖范围与实测数据见[能力与指标](docs/CAPABILITIES.md)。
+Formats, coverage and measurements for each area are in [Capabilities and figures](docs/CAPABILITIES.en.md).
 
-## 支持状态
+## Status
 
-✅ 支持　🟡 部分支持　❌ 暂不支持
+✅ supported　🟡 partially supported　❌ not yet supported
 
-### 系统与性能
+### System and performance
 
-| 状&#8288;态 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功&#8288;能&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 说明 |
+| Status | Feature | Notes |
 | :---: | --- | --- |
-| ✅ | 系统 | macOS 27.3.1（26C91），开机直接进入桌面；支持运行 arm64 应用，包括 ad-hoc 签名的应用 |
-| ✅ | 性能 | 八核 CPU 全部启用；16 GB 内存机型可用 15.26 GB |
-| ✅ | 存储 | 安装于设备内置存储，数据在重启后保留 |
-| ✅ | 多系统 | 可与 Ubuntu、Android 共存；通过 UniXNU 中英双语触控图形启动菜单、状态栏或 `boot-switch` 切换 |
-| ✅ | Apple 账户与 iCloud | 可登录 Apple 账户、App Store 与基础 iCloud 服务（推送、日历、查找、iCloud 云盘等）；暂不支持依赖 Apple 安全芯片的高级数据保护 |
-| ❌ | 系统在线更新、FileVault | 暂不支持 |
-| ❌ | x86 应用 | 仅支持 arm64 应用 |
+| ✅ | System | macOS 27.3.1 (26C91), boots straight to the desktop; runs arm64 apps, including ad-hoc signed ones |
+| ✅ | Performance | All eight CPU cores enabled; 15.26 GB of memory on the 16 GB model |
+| ✅ | Storage | Installed on the internal storage; data persists across restarts |
+| ✅ | Multi-boot | Coexists with Ubuntu and Android; switches via the bilingual EN/ZH touch UniXNU boot picker, the menu bar or `boot-switch` |
+| ✅ | Apple Account and iCloud | Signing in to an Apple Account, the App Store and core iCloud services (push notifications, Calendar, Find My, iCloud Drive) works; Advanced Data Protection requiring Apple's security chip is not supported |
+| ❌ | Online system updates, FileVault | Not yet supported |
+| ❌ | x86 apps | Only arm64 apps are supported |
 
-### 电源与功耗
+### Power
 
-| 状&#8288;态 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功&#8288;能&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 说明 |
+| Status | Feature | Notes |
 | :---: | --- | --- |
-| ✅ | 功耗与调度 | 待机一晚耗电约 2%，亮屏空闲时整机约 2 W；静止画面降到 30 Hz，CPU 与 GPU 按负载调频，空闲的硬件断电 |
-| ✅ | 低电量模式 | 在系统设置里打开后，CPU 最高约 2.4 GHz，GPU 最高 607 MHz |
-| 🟡 | 睡眠与唤醒 | 深度睡眠，芯片核心电源域断电；电源键、打开键盘盖、插上充电器和预约的时间都能唤醒，唤醒后 Wi‑Fi 自动重连；睡眠时不在后台更新数据 |
-| ✅ | 电池与充电 | SUPERVOOC 最高 80 W，支持 PPS 的 USB PD 充电器同样直充，其他 USB PD 与 QC 充电器以 9 V 充电；电压与电流随电芯温度调整，充满自动停止。电脑 USB 口供电不足，连接时电量仍会下降 |
-| ✅ | 温度保护 | 读取硬件温度，过热时自动降频 |
+| ✅ | Power use and scheduling | About 2% of the battery overnight in standby, about 2 W for the whole tablet when idle with the display on; 30 Hz on a still picture, CPU and GPU frequencies that follow the load, idle hardware powered off |
+| ✅ | Low Power Mode | When turned on in System Settings, the CPU runs at up to about 2.4 GHz and the GPU at up to 607 MHz |
+| 🟡 | Sleep and wake | Deep sleep with the chip's core power domain off; the power key, opening the cover, plugging in a charger and a scheduled time wake it, and Wi‑Fi reconnects after wake; no background updates during sleep |
+| ✅ | Battery and charging | SUPERVOOC up to 80 W, direct charging with USB PD chargers that support PPS, other USB PD and QC chargers at 9 V; voltage and current follow the cell temperature, and charging stops when full. A computer's USB port supplies too little power, so the battery still drains |
+| ✅ | Thermal protection | Reads hardware temperatures and throttles automatically when overheating |
 
-### 显示与图形
+### Display and graphics
 
-| 状&#8288;态 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功&#8288;能&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 说明 |
+| Status | Feature | Notes |
 | :---: | --- | --- |
-| ✅ | 内置屏幕 | 默认 120 Hz，可选 90 Hz 或 144 Hz；五档 HiDPI 缩放；亮度调节、自动亮度、原彩显示与四个方向自动旋转 |
-| ✅ | 图形 | Adreno 830 硬件加速，驱动为 [TurnipMetal](https://github.com/yzddmr6/TurnipMetal)：Metal 4、光线追踪、网格着色器；OpenGL、OpenCL 与 WebGPU 应用同样由 GPU 加速 |
-| ✅ | 机器学习 | PyTorch、MLX 与 llama.cpp [使用 GPU 计算](docs/FAQ.md#能用-gpu-跑-pytorch-和大模型吗)，可在本地运行大模型 |
-| ✅ | 外接显示器 | USB-C 直连或经扩展坞，扩展或镜像，最高 5K 60 Hz、4K 120 Hz、1440p 144 Hz，支持显示流压缩（DSC）；支持经显示器播放声音；接着电源合上键盘盖时只用外接显示器 |
+| ✅ | Built-in display | 120 Hz by default, 90 Hz or 144 Hz to choose; five HiDPI scales; brightness control, auto-brightness, True Tone and auto-rotation in all four orientations |
+| ✅ | Graphics | Adreno 830 hardware acceleration with [TurnipMetal](https://github.com/yzddmr6/TurnipMetal): Metal 4, ray tracing and mesh shaders; OpenGL, OpenCL and WebGPU apps are accelerated by the GPU too |
+| ✅ | Machine learning | PyTorch, MLX and llama.cpp [compute on the GPU](docs/FAQ.en.md#can-i-run-pytorch-and-language-models-on-the-gpu), so language models run locally |
+| ✅ | External displays | Over USB-C directly or through a dock, extended or mirrored, up to 5K at 60 Hz, 4K at 120 Hz and 1440p at 144 Hz, with Display Stream Compression (DSC); sound through the display; only the external display is used when the cover is closed on power |
 
-### 输入
+### Input
 
-| 状&#8288;态 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功&#8288;能&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 说明 |
+| Status | Feature | Notes |
 | :---: | --- | --- |
-| ✅ | 触控屏 | 原生多点触控，支持手指直接操作、惯性滚动、双指缩放与多指手势；没有接键盘时，点输入框自动升起屏幕键盘，横竖屏均可使用 |
-| 🟡 | 手写笔 | 支持书写、压感与倾斜，[首次使用](docs/FAQ.md#手写笔写不出来怎么办)时吸附一次，之后自动连接并在吸附时充电；认不出型号的笔要在终端里指定类型 |
-| ✅ | 键盘盖 | 吸附即用，取下后经蓝牙继续使用；空格两侧是 Command，外侧是 Option（[复制与粘贴](docs/FAQ.md#原装键盘盖怎么复制粘贴)），支持媒体键与 Caps Lock 指示灯 |
-| ✅ | 触控板 | 以原生触控板工作：轻点、拖移、惯性滚动、缩放，三指或四指切换桌面、打开调度中心；可在系统设置的“触控板”里调整 |
+| ✅ | Touchscreen | Native multi-touch: direct manipulation, inertial scrolling, pinch to zoom and multi-finger gestures; without a keyboard attached, tapping a text field raises the on-screen keyboard, in portrait and landscape |
+| 🟡 | Stylus | Writing, pressure and tilt; [attach it once first](docs/FAQ.en.md#what-if-the-stylus-does-not-write), after which it connects by itself and charges while attached; a pen whose model is not recognised needs its type set in Terminal |
+| ✅ | Keyboard cover | Works when attached and over Bluetooth when detached; Command next to the space bar and Option outside it ([copy and paste](docs/FAQ.en.md#how-do-i-copy-and-paste-on-the-official-keyboard-cover)); media keys and the Caps Lock light work |
+| ✅ | Trackpad | Works as a native trackpad: tap, drag, inertial scrolling, zoom, and three- or four-finger swipes between desktops and to Mission Control; adjustable in System Settings |
 
-### 网络与外设
+### Network and peripherals
 
-| 状&#8288;态 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功&#8288;能&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 说明 |
+| Status | Feature | Notes |
 | :---: | --- | --- |
-| ✅ | Wi‑Fi | 通过系统 Wi‑Fi 菜单连接 5 GHz 的开放、WPA2、WPA3 与企业（802.1X）网络 |
-| ✅ | 蓝牙 | 支持经典蓝牙与低功耗蓝牙，可配对键盘、鼠标与耳机，配对信息在重启后保留 |
-| 🟡 | AirDrop | 可与附近的 Mac、iPhone 双向收发文件，两边都需设为“所有人”，不用退出 Apple 账户 |
-| ✅ | USB-C 外设 | USB 3 速度，支持扩展坞、键盘、鼠标、妙控板、U 盘、免驱的数字耳机与声卡、串口设备及有线连接的 iPhone；接带供电的扩展坞时，画面、外设与充电可同时使用 |
+| ✅ | Wi‑Fi | Connects to 5 GHz open, WPA2, WPA3 and enterprise (802.1X) networks from the system Wi‑Fi menu |
+| ✅ | Bluetooth | Classic and LE Bluetooth; pairs with keyboards, mice and headphones, and keeps pairings across restarts |
+| 🟡 | AirDrop | Sends and receives files with nearby Macs and iPhones, with both set to Everyone; no need to sign out of the Apple Account |
+| ✅ | USB-C peripherals | USB 3 speed, with docks, keyboards, mice, the Magic Trackpad, flash drives, class-compliant headsets and sound cards, serial devices and wired iPhones; on a powered dock the picture, the peripherals and charging work at once |
 
-### 影音
+### Audio and video
 
-| 状&#8288;态 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功&#8288;能&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 说明 |
+| Status | Feature | Notes |
 | :---: | --- | --- |
-| ✅ | 视频解码 | H.264、HEVC（8 位、10 位）、VP9 与 AV1 硬件解码，最高 8K（VP9 为 4K）；Safari 与系统应用默认使用，Chrome 159 及以上的 H.264 同样走硬件解码 |
-| ✅ | 视频编码 | H.264、HEVC（8 位、10 位）硬件编码，8 位最高 8K；支持远程桌面与视频会议使用的低延迟编码 |
-| ✅ | 音频 | 六扬声器播放；内置双麦克风录音，48 kHz 双声道 |
-| 🟡 | 相机 | 前后摄像头都是系统摄像头，FaceTime、Photo Booth 与浏览器均可选择，后摄自动对焦；同一时间只能使用其中一颗 |
-| ✅ | 手电筒 | 在终端运行 `erhai-torch on` 开启，`erhai-torch off` 关闭 |
+| ✅ | Video decoding | Hardware decoding for H.264, HEVC (8-bit and 10-bit), VP9 and AV1, up to 8K (VP9 up to 4K); used by default in Safari and system apps, and for H.264 in Chrome 159 or later |
+| ✅ | Video encoding | Hardware encoding for H.264 and HEVC (8-bit and 10-bit), up to 8K in 8-bit; low-latency encoding for remote desktop and video conferencing |
+| ✅ | Audio | Playback on six speakers; recording on the two built-in microphones, 48 kHz stereo |
+| 🟡 | Camera | Both cameras are system cameras that FaceTime, Photo Booth and browsers can select, and the rear one focuses by itself; one of them can be used at a time |
+| ✅ | Flashlight | Run `erhai-torch on` or `erhai-torch off` in Terminal |
 
-## 安装
+## Install
 
-电脑只运行一条命令，其余步骤都在平板的触控界面上完成；更新保留 macOS 上的文件和设置。
+The computer runs one command, and everything else happens on the tablet's touch screen; updates keep the files and settings on macOS.
 
-### 准备
+### Requirements
 
-- 一加平板 2 Pro、OPPO Pad 4 Pro 或 OnePlus Pad 3，256 GB 或 512 GB 存储，已解锁 Bootloader
-- 一台装有 Google [Platform-Tools](https://developer.android.com/tools/releases/platform-tools)（`fastboot`）的电脑，Windows、macOS 或 Linux 均可，无需 Linux 主机；一根 USB-C 数据线
-- 可以上网的 Wi‑Fi：平板从 Apple 服务器下载约 13 GiB 系统文件
-- 充电器；电量低于 30% 且未接充电器时不能开始，完整要求见[准备](docs/INSTALL.md#准备)
-- 本仓库[最新 Release](https://github.com/yzddmr6/onepluspad-2pro-macos/releases/latest) 的附件 `installer.img`
+- A OnePlus Pad 2 Pro, OPPO Pad 4 Pro or OnePlus Pad 3 with 256 GB or 512 GB of storage and an unlocked bootloader
+- A computer with Google's [Platform-Tools](https://developer.android.com/tools/releases/platform-tools) (`fastboot`), running Windows, macOS or Linux, with no Linux host required; a USB-C data cable
+- Wi‑Fi with internet access: the tablet downloads about 13 GiB of system files from Apple
+- A charger; installation does not start below 30% battery without one. Full requirements in [Preparation](docs/INSTALL.en.md#preparation)
+- The asset `installer.img` of this repository's [latest release](https://github.com/yzddmr6/onepluspad-2pro-macos/releases/latest)
 
-> 安装将**清除平板上的全部数据**（Android、Linux、macOS），请提前备份。[在平板上更新](docs/INSTALL.md#升级)保留 macOS 上的文件和设置。
+> Installing **erases all data on the tablet** (Android, Linux and macOS). Back it up first. [Updating on the tablet](docs/INSTALL.en.md#upgrade) keeps the files and settings on macOS.
 
-### 步骤
+### Steps
 
-1. **启动安装环境**：平板进入 fastboot 模式并用数据线连接电脑，运行下面这条命令。安装环境只在内存中运行，这一步不写入平板。
+1. **Start the installer**: put the tablet in fastboot mode, connect it to the computer with the cable and run the command below. The installation environment runs in memory only; this step writes nothing to the tablet.
 
    ```sh
    fastboot -s DEVICE_SERIAL boot installer.img
    ```
 
-   `DEVICE_SERIAL` 为 `fastboot devices` 显示的序列号。
-2. **选择布局与分区大小**：仅 macOS、Android + macOS、Ubuntu + macOS 或三系统共存；拖动滑块调整各系统的分区大小。
-3. **设置账户与网络**：选择语言地区，设置管理员账户，连接 Wi‑Fi。
-4. **按住 2 秒开始**：平板自行下载、组装并写入系统；写入前自动把分区表与启动分区备份到 ESP。
-5. **进入 macOS**：安装完成后开机直接进入桌面；多系统布局先显示启动菜单。
+   `DEVICE_SERIAL` is the serial number shown by `fastboot devices`.
+2. **Choose the layout and the partition sizes**: macOS only, Android + macOS, Ubuntu + macOS or all three; drag the slider to set how much each system gets.
+3. **Set the account and the network**: choose a language and region, set an administrator account and join Wi‑Fi.
+4. **Hold for 2 seconds to start**: the tablet downloads, assembles and writes the system by itself, after backing up the partition table and the boot partitions to the ESP.
+5. **Use macOS**: the tablet then boots straight to the desktop; layouts with more than one system show the boot menu first.
 
-| 选择布局 | 分配空间 |
+| Choose a layout | Divide the storage |
 | :---: | :---: |
-| <a href="docs/images/front-page/installer-layout.jpg"><img src="docs/images/front-page/installer-layout.jpg" alt="平板上的安装器：选择布局" width="400"></a><br>只装 macOS，或与 Android、Ubuntu 共存 | <a href="docs/images/front-page/installer.jpg"><img src="docs/images/front-page/installer.jpg" alt="平板上的安装器：分配空间" width="400"></a><br>拖动分隔条或输入数字，调整各系统的大小 |
+| <a href="docs/images/front-page/installer-layout.en.jpg"><img src="docs/images/front-page/installer-layout.en.jpg" alt="The installer on the tablet: choosing a layout" width="400"></a><br>macOS alone, or alongside Android and Ubuntu | <a href="docs/images/front-page/installer.en.jpg"><img src="docs/images/front-page/installer.en.jpg" alt="The installer on the tablet: dividing the storage" width="400"></a><br>Drag a divider or enter a number to size each system |
 
-选用默认账户的，账户和密码见 [FAQ](docs/FAQ.md#默认账户和密码是什么)，首次登录后请及时修改。含 Ubuntu 的布局只预留分区，Ubuntu 之后用[一加平板 2 Pro 的 Ubuntu 项目](https://github.com/yzddmr6/onepluspad-2pro-mainline)安装。启动菜单中的“安装与更新”用于升级、重装 macOS 与恢复 Android；从 0.16.0 或更早的版本升级还要用一次电脑，见[升级](docs/INSTALL.md#升级)。
+See the [FAQ](docs/FAQ.en.md#what-are-the-default-account-and-password) for the default account and password if you chose them, and change the password after the first login. Layouts with Ubuntu only reserve its partitions; Ubuntu is installed later with the [OnePlus Pad 2 Pro Ubuntu project](https://github.com/yzddmr6/onepluspad-2pro-mainline). "Install and update" in the boot menu upgrades, reinstalls macOS and restores Android; upgrading from 0.16.0 or earlier needs a computer once more, see [Upgrade](docs/INSTALL.en.md#upgrade).
 
-多系统、升级与恢复 Android，见[安装、升级与恢复](docs/INSTALL.md)；在电脑上构建与安装，见[构建](docs/BUILD.md)。
+Multi-boot, upgrades and restoring Android are covered in [Install, upgrade and recovery](docs/INSTALL.en.md); building and installing from a computer in [Building](docs/BUILD.en.md).
 
-### 让 AI 助手引导安装或升级
+### Install or upgrade with an AI agent
 
-如果你习惯使用 AI 编程助手，可以直接把下面这行发给它（详情见 [AI Agent 安装、升级与恢复契约](docs/AGENT-INSTALL.md)）：
+If you work with an AI coding assistant, paste the prompt below (full procedure in the [AI assistant install procedure](docs/AGENT-INSTALL.en.md)):
 
 ```text
-请先完整阅读 https://raw.githubusercontent.com/yzddmr6/onepluspad-2pro-macos/main/docs/AGENT-INSTALL.md，逐项向我确认机型容量（256/512 GB、8/12/16 GB）、安装还是无损升级、目标系统布局与自定义分区大小，确认后再帮我在当前主机构建并刷入一加平板 2 Pro 原生 macOS。
+First read https://raw.githubusercontent.com/yzddmr6/onepluspad-2pro-macos/main/docs/AGENT-INSTALL.en.md in full. Then confirm with me, item by item: the model's capacity (256/512 GB, 8/12/16 GB), whether this is an installation or a lossless upgrade, the target system layout, and any custom partition sizes. Only after I confirm, help me build native macOS for the OnePlus Pad 2 Pro on this computer and flash it to the tablet.
 ```
 
-## 文章
+## Articles
 
-- 2026-12　[开源 20 天连更 35 版：安卓平板移植原生 macOS 最新进展！](https://mp.weixin.qq.com/s/rrhk9ibBdNiO0-_27TwEnw)　功能进展与版本历程
-- 2026-12　[安卓平板移植 macOS：你的下一台 Mac，何必是 Mac？](https://mp.weixin.qq.com/s/4pZE2k48yLtNTpnrZCMwJA)　项目起点与移植原理
+In Chinese, on the WeChat official account 熵减矩阵:
 
-实机演示与开发动态见小红书 [yzddmr6](https://xhslink.cn/o/7ioJZ8wAado)，技术文章首发于公众号「熵减矩阵」。
+- 2026-12　[35 releases in 20 days since going open source: the latest on porting native macOS to an Android tablet!](https://mp.weixin.qq.com/s/rrhk9ibBdNiO0-_27TwEnw) (开源 20 天连更 35 版：安卓平板移植原生 macOS 最新进展！)　Progress and version history
+- 2026-12　[Porting macOS to an Android tablet: why must your next Mac be a Mac?](https://mp.weixin.qq.com/s/4pZE2k48yLtNTpnrZCMwJA) (安卓平板移植 macOS：你的下一台 Mac，何必是 Mac？)　How the project started and how the port works
 
-## 常见问题
+Demos and development updates are on Xiaohongshu (RED) as [yzddmr6](https://xhslink.cn/o/7ioJZ8wAado).
 
-- [支持哪些机型](docs/FAQ.md#支持哪些机型)（一加平板 2 Pro、OPPO Pad 4 Pro 与 OnePlus Pad 3，256 GB / 512 GB 存储，8 GB / 12 GB / 16 GB 内存；支持自定义 Android / Linux 分区大小）
-- [会清空数据吗，能装回 Android 吗](docs/FAQ.md#会清空数据吗能装回-android-吗)（会清空全部用户数据，可在“安装与更新”中选择“恢复 Android”）
-- [为什么不提供系统镜像下载](docs/FAQ.md#为什么不提供系统镜像下载)（Apple 的文件由平板在安装时自行下载并本机组装；组装结果含 Apple 文件与 GPL/APSL 链接限制，不可分发；Release 提供不含 Apple 文件的安装环境与预构建包）
-- [能用 App Store 和 iCloud 吗](docs/FAQ.md#能用-app-store-和-icloud-吗)（App Store 与基础 iCloud 服务均已支持；不支持依赖安全芯片的高级数据保护）
-- [如何升级到新版本](docs/INSTALL.md#升级)（在“安装与更新”中选择“检查新版本”，保留用户文件与设置，新版本更换 macOS 版本时也一样；从 0.16.0 或更早的版本升级还要用一次电脑）
-- [装坏了怎么救](docs/FAQ.md#装坏了怎么救)（原厂引导程序不变，随时可进 fastboot 重新启动安装环境，并有自动回退与续跑恢复）
+## FAQ
 
-完整问答见 [FAQ](docs/FAQ.md)。遇到问题请提交 [Issue](../../issues)；参与开发请阅读 [CONTRIBUTING](CONTRIBUTING.md)；安全问题请见 [SECURITY](SECURITY.md)。
+- [Which devices are supported](docs/FAQ.en.md#which-devices-are-supported) (OnePlus Pad 2 Pro, OPPO Pad 4 Pro and OnePlus Pad 3, with 256 GB / 512 GB of storage and 8 GB, 12 GB or 16 GB of RAM; supports custom Android / Linux partition sizes)
+- [Will it erase my data, and can I go back to Android](docs/FAQ.en.md#will-it-erase-my-data-and-can-i-go-back-to-android) (erases all user data; "Restore Android" in "Install and update" goes back to stock Android)
+- [Why is there no system image to download](docs/FAQ.en.md#why-is-there-no-system-image-to-download) (the tablet downloads Apple's files itself during installation and assembles them on the device; the result contains Apple files and GPL/APSL-linked code and cannot be distributed; the Release provides the installation environment and prebuilt archives without Apple files)
+- [Can I use the App Store and iCloud](docs/FAQ.en.md#can-i-use-the-app-store-and-icloud) (App Store and core iCloud services work; Advanced Data Protection requiring Apple's security chip is unsupported)
+- [How to upgrade](docs/INSTALL.en.md#upgrade) (choose "Check for update" in "Install and update"; user files and settings stay, also when the new version changes macOS; from 0.16.0 or earlier a computer is needed once more)
+- [How do I rescue a broken installation](docs/FAQ.en.md#how-do-i-rescue-a-broken-installation) (stock bootloader stays intact, so fastboot can always start the installer again, with automatic fallback and resume support)
 
-## 工作原理
+More answers are in the [FAQ](docs/FAQ.en.md). To report a problem, open an [issue](../../issues); to contribute, read [CONTRIBUTING](CONTRIBUTING.en.md); for security issues, see [SECURITY](SECURITY.en.md).
+
+## How it works
 
 ```text
-电脑（任意系统，Google platform-tools）
-└─▶ fastboot boot installer.img（只运行一次）
+Computer (any system, Google platform-tools)
+└─▶ fastboot boot installer.img (run once)
                        │
                        ▼
-安装环境（installer.img，在平板的内存里运行）
-│  输入：Apple 服务器上 macOS 27.3.1（26C91）恢复镜像的成员；Release 的预构建包
-└─▶ 在 macos 分区上就地组装系统盘，写 ESP，最后写 boot_a；含 Linux 的布局只建 Linux 分区
+Installation environment (installer.img, running in the tablet's memory)
+│  Inputs: members of Apple's macOS 27.3.1 (26C91) restore image from Apple's servers; the Release's prebuilt archives
+└─▶ assembles the system disk in place on the macos partition, writes the ESP, then boot_a last; layouts with Linux only get the Linux partitions
                        │
                        ▼
-一加平板 2 Pro
-│  原厂引导程序 XBL → ABL（已解锁，不修改）；原厂 Gunyah 虚拟化层留在 EL2
+OnePlus Pad 2 Pro
+│  Stock bootloaders XBL → ABL (unlocked, unmodified); the stock Gunyah hypervisor stays at EL2
 │
-└─▶ boot_a：Stage 0
-     ├─▶ 原厂 Android 内核（含 Android 的布局：充电、recovery，或选了 Android）
-     └─▶ 板级 UEFI → macos_esp 上的 UniXNU 启动菜单
-          ├─▶ Ubuntu：Ext4Dxe 从 linux_rootfs 读 /boot/erhai
-          └─▶ macOS：DarwinLoader 读 EFI/DARWIN/BOOT.BIN，算出内存表，交出 Apple 设备树
-               └─▶ XNU（EL1，4 KiB 页）+ 保留的 Apple 内核扩展 + 本项目驱动
-                    └─▶ macOS 桌面（系统盘在 macos 分区上）
+└─▶ boot_a: Stage 0
+     ├─▶ stock Android kernel (layouts with Android: charging, recovery, or Android chosen)
+     └─▶ board UEFI → UniXNU boot menu on macos_esp
+          ├─▶ Ubuntu: Ext4Dxe reads /boot/erhai from linux_rootfs
+          └─▶ macOS: DarwinLoader reads EFI/DARWIN/BOOT.BIN, computes the memory map, hands over the Apple device tree
+               └─▶ XNU (EL1, 4 KiB pages) + the kept Apple kernel extensions + this project's drivers
+                    └─▶ macOS desktop (system disk on the macos partition)
 ```
 
-驱动参照本机型的主线 Linux 移植 [linux-sm8750](https://github.com/yzddmr6/linux-sm8750) 实现；完整启动流程、仓库分层与各子系统参照见[架构](docs/ARCHITECTURE.md)。
+The drivers follow this device's mainline Linux port, [linux-sm8750](https://github.com/yzddmr6/linux-sm8750); the full boot flow, repository layout and subsystem references are in [Architecture](docs/ARCHITECTURE.en.md).
 
-## 赞助
+## Sponsor
 
-将 macOS 移植到全新的移动平台，需要从零实现内核补丁与设备驱动，并在真机上反复调试验证，难度和工作量都很大。本项目由作者独立开发与维护，如果它对你有帮助，欢迎通过捐赠为项目加速。完全自愿，感谢支持。
+Porting macOS to a new mobile platform means implementing kernel patches and device drivers from scratch and debugging them repeatedly on real hardware, which takes substantial effort. This project is developed and maintained independently by its author. If it is useful to you, a donation helps accelerate its development. Entirely voluntary; thank you for your support.
 
-感谢每一位捐赠者的支持，名单见[捐赠者名单](SPONSORS.md)。
+Thank you to everyone who has donated; see the [sponsor list](SPONSORS.md).
 
 <div align="center">
 <table>
-<tr><th>微信赞赏</th><th>公众号：熵减矩阵</th></tr>
+<tr><th>WeChat tip</th><th>WeChat official account: 熵减矩阵</th></tr>
 <tr>
-<td align="center"><img src="docs/images/sponsor-wechat.png" height="260" alt="微信赞赏码"></td>
-<td align="center"><img src="docs/images/wechat-official-account.png" height="260" alt="公众号：熵减矩阵"></td>
+<td align="center"><img src="docs/images/sponsor-wechat.png" height="260" alt="WeChat tip code"></td>
+<td align="center"><img src="docs/images/wechat-official-account.png" height="260" alt="WeChat official account: 熵减矩阵"></td>
 </tr>
 </table>
 </div>
 
-## 致谢
+## Acknowledgements
 
-本项目使用了以下项目的代码或设计：UniXNU、Leo Zhang 的 UniXNU-xiaomipad8pro、Droid-VM、Mesa（Turnip）、Shad0w23333 的 Adreno830、Snapintosh、SunUEFI，以及多个 SM8750 设备的社区移植。完整来源与许可见 [NOTICE](NOTICE)。
+This project uses code or designs from UniXNU, Leo Zhang's UniXNU-xiaomipad8pro, Droid-VM, Mesa (Turnip), Shad0w23333's Adreno830, Snapintosh, SunUEFI and community ports to several SM8750 devices. Sources and licences in full are in [NOTICE](NOTICE).
 
-## 许可
+## License
 
-原创代码采用 BSD-2-Clause-Patent，XNU 补丁采用 APSL-2.0，取自 Linux 的代码采用 GPL-2.0-only，Mesa/Turnip 补丁采用 MIT，项目图片采用 CC-BY-4.0。以各文件的 SPDX 标识为准，全文见 [LICENSES/](LICENSES/)，第三方来源与随仓原厂固件的说明见 [NOTICE](NOTICE)。本仓库发布源码与不含 Apple 文件的预构建包，含 Apple 文件的安装包不可分发，原因见 [FAQ](docs/FAQ.md)。
+Original code is BSD-2-Clause-Patent, XNU patches APSL-2.0, code taken from Linux GPL-2.0-only, Mesa/Turnip patches MIT, project images CC-BY-4.0. The SPDX identifier in each file is authoritative; full texts are in [LICENSES/](LICENSES/), and third-party sources and the bundled stock firmware are described in [NOTICE](NOTICE). This repository publishes source and prebuilt archives without Apple files; install bundles containing Apple files must not be distributed, see the [FAQ](docs/FAQ.en.md) for why.
 
-## 免责声明
+## Disclaimer
 
 <details>
-<summary>下载、构建、安装或使用本项目，即表示你已阅读并同意以下条款（点击展开）</summary>
+<summary>By downloading, building, installing or using this project you confirm that you have read and agree to these terms (click to expand)</summary>
 
-- 本项目按“现状”提供，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性和不侵权的担保。
-- 解锁 Bootloader、重新分区和安装第三方系统都有风险，可能导致数据全部丢失、平板无法启动、失去保修，或带来其他损失。你需要自己判断是否接受这些风险，并在安装前自行备份。
-- 无论在什么情况下，作者和贡献者都不对因安装或使用本项目而产生的任何直接或间接损失承担责任，也不提供售后支持。
-- 不同意这些条款，请不要安装。
-- 本项目与 Apple、Qualcomm、OnePlus 都没有关联，也没有得到它们的认可。macOS 是 Apple Inc. 的商标。本仓库不包含、也不分发 Apple 的二进制文件和 macOS 系统文件；系统文件由你在本地从 Apple 获取，使用时须遵守 Apple 的软件许可协议，是否符合由你自己确认。
+- This project is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and non-infringement.
+- Unlocking the bootloader, repartitioning and installing a third-party system carry risks, including total data loss, an unbootable tablet, a void warranty or other damage. Decide for yourself whether you accept these risks, and back up before installing.
+- In no event shall the authors or contributors be liable for any direct or indirect damage arising from installing or using this project, and no after-sales support is provided.
+- If you do not agree with these terms, do not install.
+- This project is not affiliated with or endorsed by Apple, Qualcomm or OnePlus. macOS is a trademark of Apple Inc. This repository neither contains nor distributes Apple binaries or macOS system files; you obtain the system files from Apple locally, must comply with Apple's software license agreements when using them, and are responsible for confirming that you do.
 
 </details>
